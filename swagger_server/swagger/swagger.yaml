@@ -1,0 +1,202 @@
+openapi: 3.0.1
+info:
+  title: OpenAPI definition
+  version: v0
+servers:
+- url: https://laptop-2iguatf5:8443
+  description: Generated server url
+paths:
+  /api/checkContent:
+    post:
+      tags:
+      - content-upload-processor
+      operationId: check_content
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/BadKeysResult"
+      x-openapi-router-controller: swagger_server.controllers.content_upload_processor_controller
+components:
+  schemas:
+    BadKeysBlocklist:
+      type: object
+      properties:
+        detected:
+          type: boolean
+        subtest:
+          type: string
+        blid:
+          type: integer
+          format: int32
+        lookup:
+          type: string
+        debug:
+          type: string
+      example:
+        lookup: lookup
+        debug: debug
+        detected: true
+        blid: 2
+        subtest: subtest
+    BadKeysResult:
+      type: object
+      properties:
+        valid:
+          type: boolean
+        installationValid:
+          type: boolean
+        messsage:
+          type: string
+        response:
+          $ref: "#/components/schemas/BadKeysResultResponse"
+      example:
+        valid: true
+        installationValid: true
+        response:
+          e: 6
+          x: 1
+          bits: 5
+          "y": 5
+          type: type
+          spkisha256: spkisha256
+          results:
+            blocklist:
+              lookup: lookup
+              debug: debug
+              detected: true
+              blid: 2
+              subtest: subtest
+            pattern: null
+            rsaInvalid:
+              detected: true
+              subtest: subtest
+            resultType: resultType
+            roca: null
+            fermat:
+              p: 7
+              q: 9
+              a: 3
+              b: 2
+              debug: debug
+          "n": 0
+        messsage: messsage
+    BadKeysResultDetails:
+      type: object
+      properties:
+        blocklist:
+          $ref: "#/components/schemas/BadKeysBlocklist"
+        rsaInvalid:
+          $ref: "#/components/schemas/BadKeysResultInvalid"
+        roca:
+          $ref: "#/components/schemas/BadKeysResultInvalid"
+        pattern:
+          $ref: "#/components/schemas/BadKeysResultInvalid"
+        fermat:
+          $ref: "#/components/schemas/BadKeysResultFermat"
+        resultType:
+          type: string
+      example:
+        blocklist:
+          lookup: lookup
+          debug: debug
+          detected: true
+          blid: 2
+          subtest: subtest
+        pattern: null
+        rsaInvalid:
+          detected: true
+          subtest: subtest
+        resultType: resultType
+        roca: null
+        fermat:
+          p: 7
+          q: 9
+          a: 3
+          b: 2
+          debug: debug
+    BadKeysResultFermat:
+      type: object
+      properties:
+        p:
+          type: integer
+        q:
+          type: integer
+        a:
+          type: integer
+        b:
+          type: integer
+        debug:
+          type: string
+      example:
+        p: 7
+        q: 9
+        a: 3
+        b: 2
+        debug: debug
+    BadKeysResultInvalid:
+      type: object
+      properties:
+        detected:
+          type: boolean
+        subtest:
+          type: string
+      example:
+        detected: true
+        subtest: subtest
+    BadKeysResultResponse:
+      type: object
+      properties:
+        type:
+          type: string
+        "n":
+          type: integer
+        e:
+          type: integer
+        x:
+          type: integer
+        "y":
+          type: integer
+        bits:
+          type: integer
+          format: int64
+        spkisha256:
+          type: string
+        results:
+          $ref: "#/components/schemas/BadKeysResultDetails"
+      example:
+        e: 6
+        x: 1
+        bits: 5
+        "y": 5
+        type: type
+        spkisha256: spkisha256
+        results:
+          blocklist:
+            lookup: lookup
+            debug: debug
+            detected: true
+            blid: 2
+            subtest: subtest
+          pattern: null
+          rsaInvalid:
+            detected: true
+            subtest: subtest
+          resultType: resultType
+          roca: null
+          fermat:
+            p: 7
+            q: 9
+            a: 3
+            b: 2
+            debug: debug
+        "n": 0
+
